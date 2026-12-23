@@ -1,0 +1,20 @@
+name: My First Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Welcome Message
+        run: echo "Hello! GitHub Actions Started"
+
+      - name: Check Python Version
+        run: python3 --version
+
+      - name: Run Python Application
+        run: python3 app.py
