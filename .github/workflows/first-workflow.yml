@@ -1,5 +1,5 @@
 
-name: Multiple Jobs Workflow
+name: Job Dependencies Workflow
 
 on:
   push:
@@ -8,30 +8,34 @@ on:
   workflow_dispatch:
 
 jobs:
-  python-job:
-    name: Python Information
+  build-job:
+    name: Build Application
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Check Python Version
-        run: python3 --version
+      - name: Build Message
+        run: echo "Application Build Completed"
+
+  test-job:
+    name: Test Application
+    runs-on: ubuntu-latest
+    needs: build-job
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Run Python Application
         run: python3 app.py
 
-  system-job:
-    name: Linux System Information
+  deploy-job:
+    name: Deploy Application
     runs-on: ubuntu-latest
+    needs: test-job
 
     steps:
-      - name: Check Current Directory
-        run: pwd
-
-      - name: Check Linux Version
-        run: uname -a
-
-      - name: Check Available Disk Space
-        run: df -h
+      - name: Deployment Message
+        run: echo "Application Deployment Completed"
