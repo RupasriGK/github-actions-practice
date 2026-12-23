@@ -1,4 +1,6 @@
 def greet():
-    print("Hello from GitHub Actions!")
+    return "Hello from GitHub Actions!"
 
-greet()
+
+if __name__ == "__main__":
+    print(greet())
